@@ -2,7 +2,7 @@
    VERSION is replaced by tools/build_study_pwa.py with a hash of the content, so a
    new build installs a fresh cache and the page offers a reload. */
 "use strict";
-const VERSION = "72af77ac6858";
+const VERSION = "396f58eb821e";
 const CACHE = `ss-study-${VERSION}`;
 const FILES = ["./", "index.html", "content.json", "sanitize.js", "manifest.json",
   "vendor/marked.min.js", "vendor/mermaid.min.js",
