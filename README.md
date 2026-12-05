@@ -4,6 +4,8 @@ Installable, offline study pages for Distributed Operating System (Alagappa Univ
 
 Open: https://jeyamb.github.io/study-smart-pwa/
 
+By Fathima, Dr. Zakir Husain College, Ilayangudi (affiliated to Alagappa University).
+
 Topic names follow the official syllabus. The explanations are study material written for STUDY SMART from the
 prescribed textbooks; they are not university text. Progress is saved only in your own browser.
 
