@@ -50,9 +50,24 @@
     return container.innerHTML;
   }
 
+  // Block elements separate words ("<p>Why?</p><p>There</p>" -> "Why? There"); inline ones do not
+  // ("<b>Lamport</b>'s" -> "Lamport's"). Same rule as html_to_text in app/sanitize.py.
+  const BLOCK_TAGS = /^(P|DIV|H[1-6]|LI|UL|OL|BLOCKQUOTE|PRE|TABLE|THEAD|TBODY|TR|TD|TH|BR|HR)$/;
   function htmlToText(html) {
     const parsed = new DOMParser().parseFromString(`<body>${html || ""}</body>`, "text/html");
-    return (parsed.body.textContent || "").replace(/\s+/g, " ").trim();
+    const out = [];
+    (function walk(node) {
+      for (const c of node.childNodes) {
+        if (c.nodeType === 3) out.push(c.nodeValue);
+        else if (c.nodeType === 1) {
+          const block = BLOCK_TAGS.test(c.nodeName);
+          if (block) out.push(" ");
+          walk(c);
+          if (block) out.push(" ");
+        }
+      }
+    })(parsed.body);
+    return out.join("").replace(/\s+/g, " ").trim();
   }
 
   SS.sanitize = { sanitizeHtml, htmlToText };
